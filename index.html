@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>colores</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+
+<body>
+
+  <body>
+
+  <header>
+    <h1>Colores</h1>
+    <p>Generador de paletas aleatorias</p>
+  </header>
+
+  <main>
+
+    <section class="controls">
+
+      <div class="group">
+
+        <p class="label-title"> Cantidad de colores</p>
+
+        <div class="options" id="cantidad">
+          <button class="option-btn active" data-value="6"> 6 </button>
+          <button class="option-btn" data-value="8"> 8 </button>
+          <button class="option-btn" data-value="9" > 9 </button>
+        </div>
+ <!--genero el mensaje cuando paso el cursor-->
+          <div class="tooltip">
+            Seleccione la cantidad de números
+          </div>
+
+      </div>
+
+  
+      <div class="group">
+
+        <p class="label-title">Formato principal</p>
+
+        <div class="options" id="formato">
+          <button class="option-btn active"data-value="HEX" > HEX </button>
+          <button class="option-btn"data-value="HSL"> HSL </button>
+        </div>
+<!--genero el mensaje cuando paso el cursor-->
+        <div class="tooltip">
+          Seleccione el formato deseado
+        </div>
+
+      </div>
+
+  
+ <!-- Genero botón -->
+      <div class="group btn-group">
+
+        <button id="btnGenerar">
+          <span> ⟳ </span>
+          Generar Paleta
+        </button>
+
+      </div>
+
+    </section>
+
+    <!--paleta de colores -->
+
+    <section
+      id="palette"
+      class="palette"
+      aria-label="Paleta de colores"
+    >
+    </section>
+
+  </main>
+
+  <div id="toast" class="toast">
+    <span class="toast-icon">✔</span>
+    <span class="toast-text">Copiado</span>
+  </div>
+  
+  
+  <footer>
+   <p class="footer-info">
+  Clic en cualquier color para copiarlo<br>Clic en cualquier color para bloquearlo<br>
+   </p>
+ </footer>
+ 
+
+</body>
+
+</html>
