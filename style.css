@@ -3,6 +3,10 @@
   padding:0;
   box-sizing:border-box;
 }
+html, body{
+  height:100%;
+  overflow-x:hidden;
+}
 
 body{
   font-family:'Trebuchet MS', 'Lucida Sans Unicode', 'Lucida Grande',
@@ -13,12 +17,12 @@ body{
   display:flex;
   flex-direction:column;
   align-items:center;
-  padding:40px 20px;
+  padding: 15px 20px;
 }
 
 header{
   text-align:center;
-  margin-bottom:40px;
+  margin-bottom:20px;
 }
 
 header h1{
@@ -34,19 +38,20 @@ header p{
 main{
   width:100%;
   max-width:1300px;
+  flex:1;
 }
 
 
 .controls{
   background:#1e293b;
-  padding:25px;
+  padding: 20px;
   border-radius:20px;
   display:flex;
   justify-content:center;
   align-items:flex-start;
-  gap:50px;
+  gap:40px;
   flex-wrap:wrap;
-  margin-bottom:40px;
+  margin-bottom:20px;
 }
 
 
@@ -54,7 +59,7 @@ main{
   display:flex;
   flex-direction:column;
   align-items:center;
-  gap:12px;
+  gap:10px;
   position: relative;
 }
 
@@ -67,7 +72,7 @@ main{
 
 .options{
   display:flex;
-  gap:12px;
+  gap:10px;
 }
 
 
@@ -75,11 +80,11 @@ main{
   background:#394555;
   color: #ffffff;
   border:none;
-  padding:10px 18px;
+  padding:8px 14px;
   border-radius:10px;
   cursor:pointer;
   transition:.3s;
-  font-size:1rem;
+  font-size:0.95rem;
 }
 
 .option-btn:hover{
@@ -96,11 +101,11 @@ main{
 }
 
 #btnGenerar{
-  margin-top: 28px;
+  margin-top: 15px;
   background:#475569;
   color:rgb(255, 255, 255);
   border:none;
-  padding:12px 20px;
+  padding:10px 18px;
   border-radius:12px;
   cursor:pointer;
   transition:.3s;
@@ -117,13 +122,13 @@ main{
 .tooltip{
 
   position:absolute;
-  top:-35px;
+  top:-30px;
   left:50%;
   transform:translateX(-50%);
   background:#0f172a;
   color:white;
-  padding:6px 10px;
-  font-size:0.8rem;
+  padding:5px 8px;
+  font-size:0.75rem;
   border-radius:8px;
   border:1px solid rgba(255,255,255,0.1);
   opacity:0;
@@ -134,23 +139,22 @@ main{
 
 .group:hover .tooltip{
   opacity:1;
-  transform:translateX(-50%) translateY(-5px);
+  transform:translateX(-50%) translateY(-3px);
 }
 
 /* PALETA */
 
 .palette{
   display:grid;
-  grid-template-columns:
-    repeat(auto-fit, minmax(220px, 220px));
+  grid-template-columns: repeat(auto-fit, minmax(220px, 220px));
   justify-content:center;
-  gap:25px;
+  gap:20px;
 }
 
 
 .card{
-  height:320px;
-  border-radius:20px;
+  height: 260px;
+  border-radius:18px;
   overflow:hidden;
   display:flex;
   align-items:end;
@@ -161,7 +165,7 @@ main{
 
 .card:hover{
 
-  transform:translateY(-6px);
+  transform:translateY(-5px);
 }
 
 
@@ -169,7 +173,7 @@ main{
 
   width:100%;
   background:rgba(0,0,0,.6);
-  padding:18px;
+  padding:14px;
   backdrop-filter:blur(4px);
 }
 
@@ -177,13 +181,33 @@ main{
 
   font-size:1.2rem;
   font-weight:bold;
-  margin-bottom:10px;
+  margin-bottom:8px;
 }
 
 .code{
 
-  margin-bottom:5px;
+  margin-bottom:4px;
   color:#e2e8f0;
+  font-size: 0.85rem;
+}
+
+.lock-btn{
+
+  position:absolute;
+  top:8px;
+  right:8px;
+
+  background:rgba(0,0,0,0.5);
+  border:none;
+  color:white;
+  padding:5px;
+  border-radius:8px;
+  cursor:pointer;
+  font-size:12px;
+}
+
+.copy-area{
+  cursor:pointer;
 }
 .locked{
 
@@ -200,38 +224,60 @@ main{
   font-size:22px;
 
 }
-
 .toast{
-
   position:fixed;
-  bottom:30px;
-  right:30px;
+
+  bottom:20px;
+  left:50%;
+  transform:translateX(-50%) translateY(15px);
+
   background:#0f172a;
-  color:#e2e8f0;
-  padding:12px 16px;
+  color:#31fc53;
+
+  padding:10px 14px;
   border-radius:12px;
+
   border:1px solid rgba(255,255,255,0.08);
   box-shadow:0 10px 25px rgba(0,0,0,0.4);
-  opacity:0;
-  transition:.3s;
+
   pointer-events:none;
+
   display:flex;
   align-items:center;
   gap:8px;
-  transform: translateY(10px);
-}
-.toast-icon{
-  color: #22c55e;
-  font-weight: bold;
+
+  opacity:0;
+  transition:opacity .25s ease, transform .25s ease;
 }
 
+/* IMPORTANTE: simplificado */
 .toast.show{
   opacity:1;
-  transform: translateY(-5px);
+  transform:translateY(0);
 }
 
-.footer-info{
-  color: rgb(224, 219, 173);
+.footer{
+  width:100%;
+  padding:15px 20px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  background:#111;
+  border-top:1px solid rgba(255,255,255,0.1);
+}
+
+/* Mensaje pequeño */
+.footer-tip{
+  font-size:11px;
+  color:#aaa;
+  opacity:0.8;
+}
+
+/* Footer principal */
+.footer-main{
+  font-size:13px;
+  color:white;
+  font-weight:500;
 }
 
 
@@ -239,15 +285,15 @@ main{
 /* RESPONSIVE */
 @media(max-width:700px){
 
+  header h1{
+    font-size:2rem;
+  }
+
   .controls{
 
     flex-direction:column;
     align-items:center;
-    gap:25px;
-  }
-
-  header h1{
-    font-size:2rem;
+    gap:20px;
   }
 
   .options{

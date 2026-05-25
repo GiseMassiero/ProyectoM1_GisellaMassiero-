@@ -9,30 +9,38 @@ const botonesCantidad =
 const botonesFormato =
   document.querySelectorAll("#formato .option-btn");
 
-/* ESTADO */
+
 let cantidadSeleccionada = 6;
 let formatoSeleccionado = "HEX";
 
-/* 🔒 ESTADO DE BLOQUEO */
+/*creo una variable que comienza siendo una lista vacía*/
 let paletaGuardada = [];
-/* EVENTOS BOTONES CANTIDAD */
 
+
+/*recorro mi lista de botones*/
 botonesCantidad.forEach(btn => {
+
+/*le agrego un evento al botón, un click*/
   btn.addEventListener("click", () => {
 
+    /*los recorro y les quito la clase activo*/
     botonesCantidad.forEach(b =>
       b.classList.remove("active")
     );
 
+/*el botón clickeado es el activo*/
     btn.classList.add("active");
+
+/*guardo el valor del boton*/    
     cantidadSeleccionada =
       Number(btn.dataset.value);
   });
 });
 
-/* EVENTOS BOTONES FORMATO */
+/* FORMATO de botones */
 
 botonesFormato.forEach(btn => {
+
   btn.addEventListener("click", () => {
 
     botonesFormato.forEach(b =>
@@ -40,128 +48,137 @@ botonesFormato.forEach(btn => {
     );
 
     btn.classList.add("active");
+
     formatoSeleccionado =
       btn.dataset.value;
   });
 });
 
-/* GENERAR RGB */
+/* RGB */
 
 function generarRGB(){
 
-  const r = Math.floor(Math.random() * 256);
-  const g = Math.floor(Math.random() * 256);
-  const b = Math.floor(Math.random() * 256);
-
-  return { r, g, b };
+  return {
+    r: Math.floor(Math.random() * 256),
+    g: Math.floor(Math.random() * 256),
+    b: Math.floor(Math.random() * 256)
+  };
 }
 
-/* RGB → HEX */
+/* HEX */
 
-function rgbToHex(r, g, b){
+function rgbToHex(r,g,b){
 
+/*creo una mini función auxiliar para convertir un numero decimal en hexadecimal*/
   const toHex = (n) =>
-    n.toString(16).padStart(2, "0");
+    n.toString(16).padStart(2,"0");
 
+/*muestro los valores hexadecimales*/
   return `#${toHex(r)}${toHex(g)}${toHex(b)}`.toUpperCase();
 }
 
-/* RGB → HSL */
-//convierto un color "rojo,verde y azul" a HSL
-function rgbToHsl(r, g, b){
+/* Passo de rgb a HSL */
 
-  r /= 255;
-  g /= 255;
-  b /= 255;
+function rgbToHsl(r,g,b){
 
-//busco extremos
-  const max = Math.max(r, g, b);
-  const min = Math.min(r, g, b);
+  r/=255; g/=255; b/=255;
 
-  let h, s, l;
-//luminosidad:calculamos que tan claro u oscuro es el color
-  l = (max + min) / 2;
+/*busco máximos y mínimos*/
+  const max = Math.max(r,g,b);
+  const min = Math.min(r,g,b);
 
-//si todos los colores son iguales=es GRIS, entonces no hay tono ni saturación
+  let h,s,l;
+
+  l = (max+min)/2;
+/*si ambos son iguales es GRIS*/
   if(max === min){
+
     h = s = 0;
 
-  } else {
-//pero si no es gris
-    const d = max - min;
-//definimos que tan intenso es el color
-    s = l > 0.5
-      ? d / (2 - max - min)
-      : d / (max + min);
 
+  } else {
+/*si no es gris calculamos la saturación*/
+    const d = max - min;
+
+    s = l > 0.5
+      ? d/(2-max-min)
+      : d/(max+min);
+
+/*reviso cual color es el más dominante*/
     switch(max){
-//caso: rojo
+/*calculo el tono rojo, evitando numeros negativos*/
       case r:
-        h = (g - b) / d + (g < b ? 6 : 0);
+        h = (g-b)/d + (g < b ? 6 : 0);
       break;
-//caso: verde
+
       case g:
-        h = (b - r) / d + 2;
+        h = (b-r)/d + 2;
       break;
-//caso: azul
+
       case b:
-        h = (r - g) / d + 4;
+        h = (r-g)/d + 4;
       break;
     }
-// lo convierto a rango 0-1 para pasarlo a grados
+
+  /*calculo el tono, divido por 6 para dejar el valor entre 0 y 1*/
     h /= 6;
   }
 
-  h = Math.round(h * 360);
-  s = Math.round(s * 100);
-  l = Math.round(l * 100);
-
-  return `hsl(${h}, ${s}%, ${l}%)`;
+  return `hsl(${Math.round(h*360)}, ${Math.round(s*100)}%, ${Math.round(l*100)}%)`;
 }
 
 /* TOAST */
 
-function mostrarToast(){
+function mostrarToast(mensaje){
+
+  const toastText =
+    toast.querySelector(".toast-text");
+
+  toastText.textContent = mensaje;
 
   toast.classList.add("show");
 
   setTimeout(() => {
     toast.classList.remove("show");
   }, 1500);
+
 }
 
-/* CREAR PALETA */
+/* PALETA */
 
 function crearPaleta(){
-//elimino los colores anteriores
+/*vacío la paleta para generar una nueva*/
   palette.innerHTML = "";
 
+/*guardo el número elegido por el usuario*/
   const total = cantidadSeleccionada;
 
-  //le indico que repita tantas veces como se quiera
-  for(let i = 0; i < total; i++){
+  for(let i=0; i<total; i++){
 
     let color;
 
-    /* 🔒 si existe color bloqueado lo reutilizo */
+    /* mantengo el color si hay alguno bloqueado */
     if(paletaGuardada[i] && paletaGuardada[i].locked){
 
       color = paletaGuardada[i];
 
+/*si no está bloqueado genero un color nuevo*/
     } else {
-//si el color no está bloqueado creo uno nuevo
-      const { r, g, b } = generarRGB();
 
-      const hex = rgbToHex(r, g, b);
-      const hsl = rgbToHsl(r, g, b);
+      const { r,g,b } = generarRGB();
 
+      const hex = rgbToHex(r,g,b);
+      const hsl = rgbToHsl(r,g,b);
+
+/*guardo la información del color*/
       color = {
         hex,
         hsl,
-        locked: false
+        locked:false
       };
     }
-//muestro los valores y el codigo de cada color
+
+/*si el usuario elige hex, muestra hex, sino hsl*/
     const principal =
       formatoSeleccionado === "HEX"
       ? color.hex
@@ -173,19 +190,23 @@ function crearPaleta(){
 //le aplico estilos en css
     card.classList.add("card");
 
-//si está bloqueado muestra el candado
     if(color.locked){
       card.classList.add("locked");
     }
 
     card.style.background = color.hex;
-//muestro el contenido de la tarjeta
+
+    /* HTML */
     card.innerHTML = `
       <div class="info">
 
-        <div class="main-code">
+        <div class="main-code copy-area">
           ${principal}
         </div>
+
+        <button class="lock-btn">
+          ${color.locked ? "🔓" : "🔒"}
+        </button>
 
         <div class="code">
           HEX: ${color.hex}
@@ -198,25 +219,43 @@ function crearPaleta(){
       </div>
     `;
 
-    /* CLICK BLOQUEO */
+    /* Copiar color */
+   card.addEventListener("click", () => {
 
-    card.addEventListener("click", () => {
+  navigator.clipboard.writeText(principal);
+mostrarToast("Color copiado ✔");
+  
+});
 
-      navigator.clipboard.writeText(principal);
-      mostrarToast();
+    /* BLOQUEAR */
+    const lockBtn = card.querySelector(".lock-btn");
+
+    lockBtn.addEventListener("click", (e) => {
+
+      e.stopPropagation();
 
       color.locked = !color.locked;
 
       card.classList.toggle("locked");
-    });
 
+      if(color.locked){
+
+        mostrarToast("Color bloqueado 🔒");
+
+      } else {
+
+        mostrarToast("Color desbloqueado 🔓");
+
+      }
+
+    });
     paletaGuardada[i] = color;
 
     palette.appendChild(card);
   }
 }
 
-/* BOTÓN GENERAR */
+/* BOTÓN */
 
 btnGenerar.addEventListener("click", crearPaleta);
 
