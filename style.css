@@ -41,7 +41,7 @@ main{
   flex:1;
 }
 
-
+/*controles*/
 .controls{
   background:#1e293b;
   padding: 20px;
@@ -119,6 +119,7 @@ main{
   background:#aaaa8b;
 }
 
+
 .tooltip{
 
   position:absolute;
@@ -151,6 +152,22 @@ main{
   gap:20px;
 }
 
+.palette-instructions{
+  text-align: center;
+  margin: 15px 0 10px;
+  font-size: 14px;
+  color: rgba(255,255,255,0.7);
+  letter-spacing: 0.3px;
+}
+
+.palette-instructions p{
+  display: inline-block;
+  padding: 8px 14px;
+  border-radius: 999px;
+  background: rgba(255,255,255,0.05);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(255,255,255,0.08);
+}
 
 .card{
   height: 260px;
@@ -209,10 +226,11 @@ main{
 .copy-area{
   cursor:pointer;
 }
+/* 🔒 BLOQUEADO NEÓN VERDE */
 .locked{
-
-  outline:4px solid #22c55e;
-  opacity: 0.7;
+  outline:2px solid #39ff14;
+  box-shadow: 0 0 10px #39ff14;
+  opacity:0.8;
 }
 
 .locked::after{
@@ -253,33 +271,60 @@ main{
 /* IMPORTANTE: simplificado */
 .toast.show{
   opacity:1;
-  transform:translateY(0);
+transform:translateX(-50%) translateY(0)
 }
 
 .footer{
   width:100%;
   padding:15px 20px;
   display:flex;
-  justify-content:space-between;
+  flex-direction: column;
+  justify-content:center;
   align-items:center;
-  background:#111;
-  border-top:1px solid rgba(255,255,255,0.1);
+  gap: 10px;
+  background: linear-gradient(90deg, #0f0f0f, #111);
+  border-top:1px solid rgba(255,255,255,0.08);
+  
+
+/* Texto izquierdo o principal */
+.footer-main{
+  font-size:13px;
+  color:white;
+  font-weight:500;
+  letter-spacing:0.3px;
 }
 
-/* Mensaje pequeño */
+/* Tip o texto secundario */
 .footer-tip{
   font-size:11px;
   color:#aaa;
   opacity:0.8;
 }
 
-/* Footer principal */
-.footer-main{
-  font-size:13px;
-  color:white;
-  font-weight:500;
+/* Contenedor de iconos */
+.footer-icons{
+  display:flex;
+  gap:12px;
+  justify-content: center;
+  align-items:center;
 }
 
+/* Links de iconos */
+.footer-icons a{
+  color:rgba(255,255,255,0.75);
+  transition:0.25s ease;
+}
+
+/* Hover lindo */
+.footer-icons a:hover{
+  color:#fff;
+  transform:translateY(-2px) scale(1.1);
+}
+
+/* efecto opcional glow */
+.footer-icons a:hover svg{
+  filter: drop-shadow(0 0 6px rgba(255,255,255,0.3));
+}
 
 
 /* RESPONSIVE */
@@ -301,5 +346,10 @@ main{
     flex-wrap:wrap;
     justify-content:center;
   }
-
+}
+  @media(max-width:600px){
+  .footer{
+    text-align:center;
+  }
+}
 }

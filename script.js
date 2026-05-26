@@ -49,8 +49,7 @@ botonesFormato.forEach(btn => {
 
     btn.classList.add("active");
 
-    formatoSeleccionado =
-      btn.dataset.value;
+    formatoSeleccionado = btn.dataset.value;
   });
 });
 
@@ -200,32 +199,27 @@ function crearPaleta(){
     card.innerHTML = `
       <div class="info">
 
-        <div class="main-code copy-area">
-          ${principal}
-        </div>
+        <div class="main-code copy-area"> ${principal} </div>
 
-        <button class="lock-btn">
-          ${color.locked ? "🔓" : "🔒"}
-        </button>
+        <button class="lock-btn">${color.locked ? "🔓" : "🔒"} </button>
 
-        <div class="code">
-          HEX: ${color.hex}
-        </div>
+        <div class="code">HEX: ${color.hex} </div>
 
-        <div class="code">
-          HSL: ${color.hsl}
-        </div>
+        <div class="code"> HSL: ${color.hsl} </div>
 
       </div>
     `;
 
     /* Copiar color */
-   card.addEventListener("click", () => {
-
-  navigator.clipboard.writeText(principal);
-mostrarToast("Color copiado ✔");
+    card.addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(principal);
+        mostrarToast("Color copiado ✔");
+      } catch (err) {
+        mostrarToast("No se pudo copiar 😢");
+      }
+    });
   
-});
 
     /* BLOQUEAR */
     const lockBtn = card.querySelector(".lock-btn");
@@ -235,9 +229,7 @@ mostrarToast("Color copiado ✔");
       e.stopPropagation();
 
       color.locked = !color.locked;
-
       card.classList.toggle("locked");
-
       if(color.locked){
 
         mostrarToast("Color bloqueado 🔒");
