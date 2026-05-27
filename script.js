@@ -96,7 +96,7 @@ function rgbToHsl(r,g,b){
 
 
   } else {
-/*si no es gris calculamos la saturación*/
+/*si no es gris calculo la saturación*/
     const d = max - min;
 
     s = l > 0.5
@@ -210,7 +210,7 @@ function crearPaleta(){
       </div>
     `;
 
-    /* Copiar color */
+  
     card.addEventListener("click", async () => {
       try {
         await navigator.clipboard.writeText(principal);
@@ -221,7 +221,7 @@ function crearPaleta(){
     });
   
 
-    /* BLOQUEAR */
+  
     const lockBtn = card.querySelector(".lock-btn");
 
     lockBtn.addEventListener("click", (e) => {
